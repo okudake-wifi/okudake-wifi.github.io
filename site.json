@@ -512,5 +512,32 @@
     "滞在先でコンセントが足りない時に"
    ]
   ]
- }
+ },
+ "rk_items": {
+  "Amazon Fire TV Stick 4K Select": {
+   "url": "https://item.rakuten.co.jp/ksdenki/0840268978204/",
+   "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/ksdenki/cabinet/images/n0000000056/0840268978204_1.jpg",
+   "me": 1377402,
+   "item": "10554889"
+  },
+  "Amazon Fire TV Stick HD": {
+   "url": "https://item.rakuten.co.jp/ksdenki/0840414695122/",
+   "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/ksdenki/cabinet/images/n0000000001/0840414695122_1.jpg",
+   "me": 1377402,
+   "item": "10525383"
+  },
+  "Philips Hue モーションセンサー": {
+   "url": "https://item.rakuten.co.jp/r-kojima/8720169398689/",
+   "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000001209/8720169398689_1.jpg",
+   "me": 1270903,
+   "item": "11519526"
+  },
+  "キングジム スキットマン 冷蔵庫ピタッとファイル": {
+   "url": "https://item.rakuten.co.jp/r-kojima/4971660019755/",
+   "img": "https://thumbnail.image.rakuten.co.jp/@0_mall/r-kojima/cabinet/n0000000481/4971660019755_1.jpg",
+   "me": 1270903,
+   "item": "11223220"
+  }
+ },
+ "rk_item_aff": "5867408e.a723d753.5867408f.9cd38db5"
 }
