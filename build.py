@@ -10,7 +10,7 @@
     本文（Markdown の簡易版: ## 見出し, - 箇条書き, 1. 番号, **太字**, [文字](URL), | 表 |）
     商品ボタン: [[shop:検索キーワード|表示名]]　宿のボタン: [[travel:地名や会場名|表示名]]
     作例・図: [[fig:ファイル名|説明文|ai または draw]]（assets/fig/ の画像を記事の中に出す。ai は「AIで作成した作例」、draw は「説明用の図」と表示）
-    動くグラフ: [[chart:種類|題名|ラベル=数値, ラベル=数値|単位|出典や注記]]（種類: bar / counter / donut / line。
+    動くグラフ: [[chart:種類|題名|ラベル=数値, ラベル=数値|単位|出典や注記]]（種類: bar / col（縦の棒。値を「A=1/2」と / で区切ると2本組、先頭に「系列=名前1/名前2」） / counter / donut / line。
     画面に入ると棒が伸びる・数字が数え上がる・円が回り込む・線が描かれる。「もう一度」ボタンと表で見る欄つき。数値は本当のものだけ）
 
 site.json の任意項目: featured（「はじめての方へ」に出す記事の slug の並び）、profile_name /
@@ -224,6 +224,15 @@ CHART_CSS = """
 .kxc.ready .kxc-path{stroke-dashoffset:1}.kxc.ready.in .kxc-path{stroke-dashoffset:0}
 .kxc-dot{fill:var(--bar);stroke:var(--card);stroke-width:2}.kxc-dot:hover{r:6}
 .kxc-ax{stroke:var(--line);stroke-width:1}.kxc-t{font-size:11px;fill:var(--muted)}.kxc-tv{font-size:12px;fill:var(--fg);font-weight:700}
+.kxc-col{display:flex;gap:6px;align-items:flex-end;height:260px;border-bottom:2px solid var(--muted);padding-top:26px;margin-top:8px}
+.kxc-cg{flex:1 1 0;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.kxc-cbs{flex:1;display:flex;gap:3px;align-items:flex-end;justify-content:center}
+.kxc-cb{flex:1 1 0;max-width:46px;height:var(--h);background:var(--s1);border-radius:5px 5px 0 0;position:relative;transition:height 1.2s cubic-bezier(.2,.8,.2,1)}
+.kxc-cb.s2{background:var(--s2)}.kxc.ready .kxc-cb{height:0}.kxc.ready.in .kxc-cb{height:var(--h)}
+.kxc-cb b{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);font-size:11px;font-variant-numeric:tabular-nums;white-space:nowrap;padding-bottom:2px}
+.kxc-cb.s2 b{bottom:calc(100% + 13px)}
+.kxc-cl{position:absolute;top:100%;left:0;right:0;text-align:center;font-size:11px;line-height:1.3;padding-top:6px}
+.kxc-col+.kxc-note{margin-top:46px}.kxc-cleg{display:flex;gap:14px;flex-wrap:wrap;font-size:13px}
 @media (prefers-reduced-motion:reduce){.kxc *{transition:none!important}}
 """
 
@@ -236,10 +245,31 @@ def chart_box(kind, title, data, unit="", note=""):
             pts.append((k.strip(), v.strip().replace(",", "")))
     if not pts:
         return ""
-    vals = [float(v) for _, v in pts]
+    vals = [float(v.split("/")[0]) if re.match(r"^[\d.]", v) else 0.0 for _, v in pts]
     u = e(unit)
     fmt = lambda v: "{:,}".format(float(v)).rstrip("0").rstrip(".") if "." in v else "{:,}".format(int(float(v)))
     nv = lambda v: '<span data-v="%s">%s</span>' % (e(v), fmt(v))
+    if kind == "col":
+        # 縦の棒グラフ（2026-12-18 本人指示「棒グラフは？」）。「ラベル=値1/値2」で2本組、先頭の「系列=名前1/名前2」が凡例
+        ser, rows = [], []
+        for k, v in pts:
+            if k == "系列": ser = v.split("/"); continue
+            rows.append((k, v.split("/")))
+        allv = [float(x) for _, vs in rows for x in vs]; mx = max(allv) or 1
+        lo_, hi_ = min(allv), max(allv)
+        cols = ""
+        for k, vs in rows:
+            bars = "".join('<span class="kxc-cb s%d%s" style="--h:%.1f%%" title="%s%s：%s%s"><b>%s</b></span>'
+                           % (n + 1, " lo" if float(x) == lo_ else (" hi" if float(x) == hi_ else ""), 100 * float(x) / mx, e(k), ("・" + e(ser[n])) if n < len(ser) else "", fmt(x), u, nv(x))
+                           for n, x in enumerate(vs))
+            cols += '<div class="kxc-cg"><div class="kxc-cbs">%s</div><span class="kxc-cl">%s</span></div>' % (bars, e(k))
+        leg = ('<ul class="kxc-leg kxc-cleg">%s</ul>' % "".join('<li><i style="--c:var(--s%d)"></i>%s</li>' % (n + 1, e(x)) for n, x in enumerate(ser))) if ser else ""
+        body = '%s<div class="kxc-col" role="img" aria-label="%s">%s</div><p class="kxc-note">単位：%s</p>' % (leg, e(title), cols, u)
+        table = '<details><summary>数字を表で見る</summary><div class="tbl"><table><tr><th>項目</th>%s</tr>%s</table></div></details>' % (
+            "".join("<th>%s</th>" % e(x) for x in ser) if ser else "<th>数値</th>",
+            "".join("<tr><td>%s</td>%s</tr>" % (e(k), "".join("<td>%s%s</td>" % (fmt(x), u) for x in vs)) for k, vs in rows))
+        return ('<figure class="kxc"><div class="kxc-h"><strong>%s</strong><button type="button" class="kxc-re">もう一度</button></div>%s%s%s</figure>'
+                % (e(title), body, ('<p class="kxc-note">%s</p>' % inline(note)) if note else "", table))
     if kind == "counter":
         body = '<div class="kxc-cnt">%s</div>' % "".join('<div><b>%s<small style="font-size:.45em">%s</small></b><span>%s</span></div>' % (nv(v), u, e(k)) for k, v in pts)
     elif kind == "donut":
@@ -293,7 +323,7 @@ def md(text):
         mf = re.match(r"\[\[fig:([\w.\-]+)\|(.+?)(?:\|(ai|draw))?\]\]$", ln.strip())
         if mf:
             out.append(fig_box(mf.group(1), mf.group(2), mf.group(3) or "")); i += 1; continue
-        mc = re.match(r"\[\[chart:(bar|counter|donut|line)\|(.+?)\|(.+?)(?:\|(.*?))?(?:\|(.*?))?\]\]$", ln.strip())
+        mc = re.match(r"\[\[chart:(bar|col|counter|donut|line)\|(.+?)\|(.+?)(?:\|(.*?))?(?:\|(.*?))?\]\]$", ln.strip())
         if mc:
             out.append(chart_box(mc.group(1), mc.group(2), mc.group(3), mc.group(4) or "", mc.group(5) or "")); i += 1; continue
         if m:
