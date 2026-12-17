@@ -189,6 +189,8 @@ def inline(s):
         return '<a href="%s"%s>%s</a>' % (url, ' target="_blank" rel="noopener"' if ext else "", m.group(1))
     return re.sub(r"\[([^\]]+)\]\(([^)]+)\)", link, s)
 
+GLOSSARY = json.load(open(os.path.join(ROOT, "glossary.json"), encoding="utf-8")) if os.path.exists(os.path.join(ROOT, "glossary.json")) else {}
+
 # ---------- 動くグラフ（[[chart:...]]） ----------
 CHART_JS = """<script>(function(){if(window.__kxc)return;window.__kxc=1;var R=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function num(el,go){var n=+el.dataset.v,d=(el.dataset.v.split(".")[1]||"").length,t0=null;if(R||!go){el.textContent=n.toLocaleString("ja-JP",{minimumFractionDigits:d,maximumFractionDigits:d});return}
@@ -383,6 +385,7 @@ article h3{font-size:18px;margin-top:28px;border-bottom:2px solid var(--line);pa
 .eyecatch{display:block;width:100%;height:auto;border-radius:12px;margin:8px 0 16px}
 .lead{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 16px;font-size:14px;margin:16px 0}
 .lead strong{display:block;color:var(--accent)}
+.gls{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 20px;font-size:14px;margin:20px 0}.gls dl{margin:6px 0 0}.gls dt{font-weight:700;margin-top:8px}.gls dd{margin:0;color:var(--muted)}
 .toc{background:var(--card);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:10px;padding:12px 20px;font-size:14px;margin:20px 0}
 .fig{margin:22px 0;text-align:center}.fig img{max-width:100%;height:auto;border-radius:8px;border:1px solid rgba(127,127,127,.25)}.fig figcaption{font-size:.9em;color:var(--muted,#666);margin-top:8px;line-height:1.6}.fig-tag{display:inline-block;font-size:.78em;border:1px solid currentColor;border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:1px}
 .note{background:var(--card);border-left:4px solid var(--accent2);padding:10px 14px;border-radius:6px;margin:16px 0}
@@ -630,6 +633,11 @@ def build():
         cat = a.get("category", "")
         art = a["body"]
         # 導入文のあと（最初の見出しの前）に目次と短い誘導、まとめの前に全部入りの誘導
+        # むずかしい言葉の一言説明（2026-12-18 本人指示「初心者にわかりやすく」）。glossary.json にあり、この記事に出てくる言葉だけ並べる
+        gl = [(t, d) for t, d in GLOSSARY.items() if t in art]
+        if gl:
+            toc += ('<div class="gls"><strong>この記事に出てくる言葉</strong><dl>%s</dl></div>'
+                    % "".join("<dt>%s</dt><dd>%s</dd>" % (e(t), e(d)) for t, d in gl))
         k = art.find("<h2")
         if k > 0:
             art = art[:k] + toc + picks_box(cat, SITECFG["picks_title_short"], compact=True, slug=a["slug"]) + art[k:]
