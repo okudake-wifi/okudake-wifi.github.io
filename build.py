@@ -159,8 +159,10 @@ def vc_box(cat, slug=None):
     first_b = next((x for x in ads if x.get("banner_html")), None)
     items = "".join(
         '<div class="pick"><div><strong>%s</strong><span>%s</span></div>'
-        '<a class="btn vc" rel="nofollow sponsored noopener" target="_blank" href="%s">%s</a>%s%s</div>'
-        % (e(a["name"]), e(a.get("note", "")), e(a["url"]), e(a.get("btn", "公式サイトを見る")),
+        '%s%s%s</div>'
+        % (e(a["name"]), e(a.get("note", "")),
+           # banner_only: 計測つきの素材が画像しか無い広告は、文字のボタンを出さず画像だけにする（2026-12-23）
+           "" if a.get("banner_only") else '<a class="btn vc" rel="nofollow sponsored noopener" target="_blank" href="%s">%s</a>' % (e(a["url"]), e(a.get("btn", "公式サイトを見る"))),
            '<img src="%s" height="1" width="1" alt="" style="border:0">' % e(a["beacon"]) if a.get("beacon") else "",
            # 2026-12-04 本人指示: 広告主の正規バナー画像（ASP の管理画面のコードそのまま）を枠の下に出す
            '<div class="adimg">%s</div>' % a["banner_html"] if a is first_b else "")
