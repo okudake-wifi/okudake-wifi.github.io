@@ -145,10 +145,14 @@ def picks_box(cat, title, compact=False, slug=None):
 # ---------- ASP の提携広告（site.json の vc_ads＝バリューコマース、a8_ads＝A8.net。2026-10-23 追加） ----------
 VC_ADS = SITECFG.get("vc_ads", []) + SITECFG.get("a8_ads", [])
 
-def vc_box(cat):
+def vc_box(cat, slug=None):
     """記事のカテゴリに合う ASP 広告（cats が空なら全記事）を最大3件。広告がなければ何も出さない。"""
     e = html.escape
-    ads = [a for a in VC_ADS if a.get("url") and (not a.get("cats") or cat in a["cats"])][:3]
+    # 2026-12-23: slugs を持つ広告はその記事だけに先頭で出す。not_slugs の記事には出さない
+    # （故障・障害・解約の記事を読むのは、すでに SoftBank Air を持っている人。新規申し込みの広告は合わないため）
+    mine = [a for a in VC_ADS if a.get("url") and slug in a.get("slugs", [])]
+    ads = (mine + [a for a in VC_ADS if a.get("url") and not a.get("slugs") and slug not in a.get("not_slugs", [])
+                   and (not a.get("cats") or cat in a["cats"])])[:3]
     if not ads:
         return ""
     # バナー画像は 1 つの枠に 1 枚まで（並べすぎると記事が読みにくくなるため。画像つきの最初の広告だけ）
@@ -675,9 +679,9 @@ def build():
             art = toc + art
         k = art.rfind('<h2 id="s%d">' % len(a["toc"])) if a["toc"] else -1
         if k > 0:
-            art = art[:k] + picks_box(cat, SITECFG["picks_title_long"], slug=a["slug"]) + vc_box(cat) + book_box() + art[k:]
+            art = art[:k] + picks_box(cat, SITECFG["picks_title_long"], slug=a["slug"]) + vc_box(cat, a["slug"]) + book_box() + art[k:]
         else:
-            art += picks_box(cat, SITECFG["picks_title_long"], slug=a["slug"]) + vc_box(cat) + book_box()
+            art += picks_box(cat, SITECFG["picks_title_long"], slug=a["slug"]) + vc_box(cat, a["slug"]) + book_box()
         art = sec_images(a, art)
         cu = "category/%s.html" % cat_slug(cat)
         body = ('%s<article><a class="tag" href="../%s">%s</a><span class="date">%s</span><h1>%s</h1><p class="prline">%s</p>%s'
