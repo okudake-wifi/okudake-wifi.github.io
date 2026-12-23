@@ -44,3 +44,14 @@
 済 在宅ワークはホームルーターで足りる？会議に必要な速度 | 動画・配信 | homerouter-zaitaku
 済 ソフトバンクエアーのWi-Fi 7｜Airターミナル6で変わること | SoftBank Air | softbank-air-wifi7
 済 推しのライブ配信を止めずに見る家のネットの整え方 | 動画・配信 | oshi-live-haishin-net
+# 2026-12-23 追加（ネタ切れのため自動で10本。実家・見守りを半分以上）
+済 親のスマホをWi-Fiにつなぐ方法｜帰省で確認するiPhone・Androidの手順 | 実家・見守り | oya-sumaho-wifi-tsunagu
+実家のWi-Fiのパスワードがわからない時の確かめ方 | 実家・見守り | jikka-wifi-password
+停電の時ホームルーターは使える？実家で備えること | 実家・見守り | teiden-homerouter-jikka
+ホームルーターとポケット型Wi-Fiの違い｜実家にはどっち？ | 比べる | homerouter-pocket-wifi-chigai
+親のテレビで動画を見るには？Wi-Fiとテレビのつなぎ方 | 実家・見守り | oya-tv-wifi-douga
+ソフトバンクエアーの初期設定｜届いた日にやること | SoftBank Air | softbank-air-shoki-settei
+高齢の親にスマートスピーカー｜Wi-Fiで置く前の確認 | 実家・見守り | koureisha-smart-speaker-wifi
+実家のWi-Fiは子どもが払える？支払いと名義の考え方 | 実家・見守り | jikka-wifi-shiharai-kodomo
+単身赴任のWi-Fiは工事なしで足りる？確かめる順番 | 引っ越し・賃貸 | tanshin-funin-wifi
+ホームルーターで家族何人まで使える？同時接続の考え方 | はじめて | homerouter-doji-setsuzoku
