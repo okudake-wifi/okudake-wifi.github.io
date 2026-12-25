@@ -216,3 +216,9 @@
 - SoftBank FAQ 19994（https://www.softbank.jp/support/faq/view/19994）: 置き場所は「窓際で周囲に物がない」「30cmから80cmの高さ」「直射日光を避ける」「棚の中や水槽の近くは避ける」「電子レンジやBluetoothスピーカーなど電波を発する機器の近くは避ける」。壁からの距離・電波レベルの確認方法・対象機種の記載はこのページに無い
 - SoftBank FAQ 18969: 今日の取得では設置場所・起動にかかる時間の記載は確認できず。Status 緑点滅=起動中は待つ、Wi-Fi 消灯=初期化案内、Wi-Fi 緑点滅=WPS中、チャット10:00〜19:00。→ 記事では「起動中はつながらず、ランプがそろうまで待つ」まで（数分と断定しない場合は12-14の記載に準拠）
 - Airターミナル6 spec ページ（/internet/air/spec-air6/）: LANポート数・同梱ケーブルの記載は今日の取得では確認できず → 記事には書かず「取扱説明書で確認」
+
+## Wi-Fiのパスワードの確かめ方（2026-12-25 確認）
+- SoftBank公式 https://www.softbank.jp/internet/support/connect/air/ssid/ : Airターミナル6は機器側面または底面のシール。2/3/4/4 NEXT/5は底面ラベルのSSID・PSK-AES、初代は背面。Air6は2.4/5/6GHz共通でSSIDは1つ。設定画面ログインは底面の10桁
+- Apple https://support.apple.com/ja-jp/104961 : iOS16以降は設定>Wi-Fi>ⓘ>パスワードを認証して表示。iOS18以降はパスワードアプリ>Wi-Fi
+- Android https://support.google.com/android/answer/9075847?hl=ja : ネットワークとインターネット>インターネット>対象Wi-Fi>共有でQRコード
+- バッファロー https://www.buffalo.jp/support/faq/detail/15271.html : ラベル位置は機種で違う

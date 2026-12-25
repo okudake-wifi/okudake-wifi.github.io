@@ -331,7 +331,8 @@
     "softbank-air-rental-konyu",
     "softbank-air-itsu-todoku",
     "softbank-air-wifi7",
-    "oya-sumaho-wifi-tsunagu"
+    "oya-sumaho-wifi-tsunagu",
+    "jikka-wifi-password"
    ]
   },
   {
@@ -349,7 +350,8 @@
    "beacon": "https://www12.a8.net/0.gif?a8mat=4BGERE+AJUQ4Q+50+7LVLZM",
    "banner_html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGERE+AJUQ4Q+50+7LYEAP\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www27.a8.net/svt/bgt?aid=261106106638&wid=008&eno=01&mid=s00000000018046014000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BGERE+AJUQ4Q+50+7LYEAP\" alt=\"\">",
    "not_slugs": [
-    "oya-sumaho-wifi-tsunagu"
+    "oya-sumaho-wifi-tsunagu",
+    "jikka-wifi-password"
    ]
   },
   {
@@ -362,7 +364,10 @@
    "asp": "a8",
    "url": "https://px.a8.net/svt/ejp?a8mat=4BGERE+AYQK96+1LOO+5ZU2A",
    "beacon": "https://www19.a8.net/0.gif?a8mat=4BGERE+AYQK96+1LOO+5ZU2A",
-   "banner_html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGERE+AYQK96+1LOO+6C9LD\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www21.a8.net/svt/bgt?aid=261106106663&wid=008&eno=01&mid=s00000007476001065000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BGERE+AYQK96+1LOO+6C9LD\" alt=\"\">"
+   "banner_html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGERE+AYQK96+1LOO+6C9LD\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www21.a8.net/svt/bgt?aid=261106106663&wid=008&eno=01&mid=s00000007476001065000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BGERE+AYQK96+1LOO+6C9LD\" alt=\"\">",
+   "not_slugs": [
+    "jikka-wifi-password"
+   ]
   },
   {
    "name": "とくとくBB ホームWi-Fi",
@@ -561,6 +566,23 @@
     "スマホスタンド 卓上",
     "卓上のスマホスタンド",
     "通話の画面を固定できる"
+   ]
+  ],
+  "jikka-wifi-password": [
+   [
+    "ドキュメントファイル A4",
+    "書類ファイル",
+    "契約書やメモをまとめる"
+   ],
+   [
+    "マグネット メモボード 冷蔵庫",
+    "冷蔵庫のメモ入れ",
+    "連絡先のメモを置く場所に"
+   ],
+   [
+    "ボールペン 太字 書きやすい",
+    "太字のボールペン",
+    "大きな字で書き残せる"
    ]
   ]
  },
