@@ -222,3 +222,13 @@
 - Apple https://support.apple.com/ja-jp/104961 : iOS16以降は設定>Wi-Fi>ⓘ>パスワードを認証して表示。iOS18以降はパスワードアプリ>Wi-Fi
 - Android https://support.google.com/android/answer/9075847?hl=ja : ネットワークとインターネット>インターネット>対象Wi-Fi>共有でQRコード
 - バッファロー https://www.buffalo.jp/support/faq/detail/15271.html : ラベル位置は機種で違う
+
+## 故障・交換・保証（確認日 2026-12-28）
+- 出典: https://www.softbank.jp/internet/support/inquiry/exchange/ ／ https://www.softbank.jp/internet/option/anshin-exchange-warranty/ ／ https://www.softbank.jp/internet/support/closed-repair/ ／ 重要事項説明書（2026.12.01 版。URL は同じ）
+- 購入した端末: 受け取り日から1年間は無償で交換（不注意・天災は有料の場合あり）。保証後の修理交換料金は Airターミナル6 27,280円／5 23,760円／2・3・4・4 NEXT 19,800円／1・1.5 16,500円
+- レンタル: 期間中は無償（不注意・天災は有料の場合あり）。購入もレンタルも故障した端末は返却
+- あんしん交換保証: 月330円。対象機器の申し込みと同時の時だけ加入。加入中は2年目以降の自然故障・過失・天災も免除。使ったあと6か月目の末日までは同じ端末に使えない
+- 修理交換の受付終了: Airターミナル1/1.5/2（2025-06-17）、3（2026-07-14）。共通プランに変えて指定機種に交換
+- 窓口: チャット 10:00〜19:00
+- 寿命の年数は、上のページには書かれていない
+- 解約日は連絡した月の月末、契約期間・解除料なし（12.01 版でも同じ）
