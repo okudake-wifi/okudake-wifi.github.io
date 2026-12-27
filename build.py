@@ -367,6 +367,74 @@ def md(text):
         out.append("<p>%s</p>" % "<br>".join(buf))
     return "\n".join(out), toc
 
+# ---------- 公式で確かめやすくする（2026-12-28 本人指示「正しい情報に変えるべき。見やすくするのは当然」） ----------
+# official_sources.json があるサイトだけ動く。①大事な数字の横に「公式」リンク ②「確認日」の段落を、確かめた公式ページへの入口つきの箱に
+OFFICIAL = json.load(open(os.path.join(ROOT, "official_sources.json"), encoding="utf-8")).get("rules", []) if os.path.exists(os.path.join(ROOT, "official_sources.json")) else []
+
+def official_chips(body, limit=6):
+    end = body.find("確かめた公式の情報</h2>")
+    head, tail = (body[:end], body[end:]) if end > 0 else (body, "")
+    out, used, n, skip, strong, pend = [], set(), 0, 0, 0, ""
+    for tok in re.split(r"(<[^>]+>)", head):
+        if tok.startswith("<"):
+            t = re.match(r"</?([a-z0-9]+)", tok)
+            t = t.group(1) if t else ""
+            if t in ("a", "h2", "h3", "figure", "th", "summary", "button"):
+                skip += -1 if tok.startswith("</") else 1
+            out.append(tok)
+            if t == "strong":
+                strong += -1 if tok.startswith("</") else 1
+                if not strong and pend:
+                    out.append(pend); pend = ""
+            continue
+        if skip <= 0 and tok.strip():
+            for rx, url, label in OFFICIAL:
+                if n >= limit:
+                    break
+                if rx in used:
+                    continue
+                m = re.search("(?:%s)(?![0-9×＋−=+*]|か月)" % rx, tok)
+                if not m:
+                    continue
+                used.add(rx); n += 1
+                chip = '\x02%s\x03%s\x04' % (url, label)
+                if strong:
+                    pend += chip
+                else:
+                    tok = tok[:m.end()] + chip + tok[m.end():]
+        out.append(tok)
+    head = re.sub("\x02(.*?)\x03(.*?)\x04", lambda m: '<a class="ofc" href="%s" target="_blank" rel="noopener" aria-label="%s（公式ページを新しいタブで開く）">公式</a>'
+                  % (html.escape(m.group(1)), html.escape(m.group(2))), "".join(out))
+    return head + tail
+
+def official_box(body):
+    if not OFFICIAL:
+        return body
+    m = re.search(r"<p><strong>確認日：(.+?)</strong>.*?</p>", body)
+    k = body.find("確かめた公式の情報</h2>")
+    if not m or k < 0:
+        return body
+    sec = body[k:body.find("<h2", k)] if body.find("<h2", k) > 0 else body[k:]
+    links = re.findall(r'<li><a href="(https?://[^"]+)"[^>]*>(.*?)</a>', sec)
+    sid = re.findall(r'<h2 id="(s\d+)">(?=確かめた)', body)
+    if not links:
+        return body
+    chips = "".join('<li><a href="%s" target="_blank" rel="noopener">%s</a></li>' % (u, t) for u, t in links[:3])
+    more = '<a class="ofb-more" href="#%s">確かめた公式ページをすべて見る（%d件）</a>' % (sid[0], len(links)) if sid and len(links) > 3 else ""
+    box = ('<div class="ofb"><strong>%sに公式で確認</strong><p>料金や条件は変わることがあります。申し込む前に、ここから公式でも確かめられます。</p><ul>%s</ul>%s</div>' % (m.group(1), chips, more))
+    return body[:m.start()] + box + body[m.end():]
+
+OFFICIAL_CSS = """
+.ofb{border:2px solid var(--accent);border-radius:14px;background:var(--card);padding:14px 18px;margin:20px 0}
+.ofb>strong{display:block;font-size:1.05em}.ofb p{margin:4px 0 8px;font-size:.92em}
+.ofb ul{list-style:none;margin:0;padding:0}.ofb li{margin:0;padding:0}.ofb li::before{content:none}
+article .ofb ul li::marker{content:""}
+.ofb li a{display:block;padding:9px 0;border-top:1px solid var(--line);line-height:1.5}
+.ofb-more{display:inline-block;padding:9px 0 2px;font-weight:700}
+a.ofc{display:inline-block;margin:0 .3em;padding:.1em .6em;border:1px solid var(--accent);border-radius:999px;background:var(--card);color:var(--accent);font-size:.72em;font-weight:700;line-height:1.6;text-decoration:none;vertical-align:.12em;white-space:nowrap}
+a.ofc:hover,a.ofc:focus-visible{background:var(--accent);color:var(--card)}
+""" if OFFICIAL else ""
+
 def load_articles():
     arts = []
     for fn in sorted(os.listdir(os.path.join(ROOT, "content"))):
@@ -465,7 +533,7 @@ html,body{overflow-x:clip}
 
 for _k, _v in SITECFG["colors"].items():
     CSS = CSS.replace(_k, _v)
-CSS += CHART_CSS + SITECFG.get("extra_css", "")
+CSS += CHART_CSS + OFFICIAL_CSS + SITECFG.get("extra_css", "")
 CSS = SITECFG.get("font_import", "") + CSS  # 2026-10-27 サイトごとの文字（Google Fonts の @import は先頭に置く）
 
 GA_ID = (CFG.get("ga_measurement_id") or "").strip()
@@ -667,7 +735,7 @@ def build():
         others += [o for o in arts if o is not a and o not in others][:4 - len(others)]
         rel = '<div class="related"><h2 class="sec-h">あわせて読みたい</h2><div class="cards">%s</div></div>' % "".join(card(o, "../", "h3") for o in others)
         cat = a.get("category", "")
-        art = a["body"]
+        art = official_box(official_chips(a["body"])) if OFFICIAL else a["body"]
         # 導入文のあと（最初の見出しの前）に目次と短い誘導、まとめの前に全部入りの誘導
         # むずかしい言葉の一言説明（2026-12-18 本人指示「初心者にわかりやすく」）。glossary.json にあり、この記事に出てくる言葉だけ並べる
         gl = [(t, d) for t, d in GLOSSARY.items() if t in art]

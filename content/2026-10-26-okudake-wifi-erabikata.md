@@ -10,7 +10,7 @@ category: はじめて
 
 この記事では、SoftBank Air・ドコモ home 5G・au ホームルーター 5G・UQ WiMAX・Rakuten Turbo の5つを、3つの質問の順に見ていきます。
 
-**確認日：2026年12月1日**（料金・条件は各社の公式ページと重要事項説明書で確認。変わることがあります）
+**確認日：2026年12月28日**（料金・条件は各社の公式ページと重要事項説明書で確認。変わることがあります）
 
 ## そもそも「置くだけWi-Fi」とは
 
@@ -29,12 +29,12 @@ category: はじめて
 | SoftBank Air | 使えない。契約住所以外での利用は禁止（出張先・旅行先・入院先の病院なども不可） |
 | ドコモ home 5G | 使えない（住所登録制）。登録外での設置を確認すると利用停止 |
 | au ホームルーター 5G | 使えない（住所登録制）。「ご契約住所でのみ」 |
-| UQ WiMAX（ホームルーター L13） | **使える**。サービスエリア内で電波が届き、電源がある場所なら、旅行先や実家などへ持って行ける |
+| UQ WiMAX（ホームルーター L14） | **使える**。サービスエリア内で電波が届き、電源がある場所なら、旅行先や実家などへ持って行ける |
 | Rakuten Turbo | 使えない（住所登録制）。設置先住所は前回の変更から30日以内は変えられない |
 
 5つのうち、**登録した住所以外でも使えると案内しているのは UQ WiMAX だけ**です。ほかの4つは住所を登録して、その場所だけで使うしくみです。SoftBank Air とドコモは、GPSや基地局の情報で位置を確かめていると書いています。
 
-なお UQ WiMAX のホームルーター（L13）はバッテリーがないので、持って行った先でもコンセントが必要です。また、引っ越しで契約住所が変わる時は、どの会社でも手続きが要ります。
+なお UQ WiMAX のホームルーター（L14）はバッテリーがないので、持って行った先でもコンセントが必要です。また、引っ越しで契約住所が変わる時は、どの会社でも手続きが要ります。
 
 「家でしか使わないよ」というあなたなら、この質問は気にしなくて大丈夫です。次の質問②に進みましょう。くわしくは[ホームルーターを契約住所以外で使える？旅行先・実家・入院先の場合](homerouter-keiyaku-jusho-igai.html)にまとめています。
 
@@ -63,7 +63,7 @@ category: はじめて
 | SoftBank Air（Airターミナル6） | 95,040円 | 48か月（月月割1,980円×48か月で、48回払いの賦払金と相殺） |
 | ドコモ home 5G（HR02） | 73,260円（オンラインショップ価格） | 48か月（月々サポート） |
 | au ホームルーター 5G（L13） | 公式で確認を | 36か月（毎月割1,350円×最大36か月） |
-| UQ WiMAX（L13） | 33,220円 → おトク割後11,880円 | 「実質0円」の表記は公式で確認できず |
+| UQ WiMAX（L14） | 33,220円 → おトク割後11,880円 | 「実質0円」の表記は公式で確認できず |
 | Rakuten Turbo（Rakuten Turbo 5G） | 41,580円 | 48か月（プラン料金から月867円割引） |
 
 ここで大事なのは、**途中で解約すると、割引が止まって端末代の残り（残債）だけが残る**ことです。たとえば SoftBank Air は、解約すると月月割が終わり、分割の残りがあれば一括か分割で払い続けます。ドコモ・au・楽天も、解約で割引が終わり、端末代の支払いは続くと書いています。
@@ -74,7 +74,7 @@ category: はじめて
 
 3つの質問で候補が絞れたら、毎月の料金も見ておきましょう（税込・割引前）。
 
-- SoftBank Air：**月5,698円**です。2026年12月利用分（2027年1月請求分）から上がりました（それまでは月5,368円。11月以前に契約した人も同じ金額です）
+- SoftBank Air：**月5,698円**です。2026年12月利用分（2027年1月請求分）から上がりました（それまでは月5,368円。11月以前に契約した人も対象です）
 - ドコモ home 5G：月5,280円
 - au ホームルーター 5G：月5,500円（5Gルーター割で1〜13か月目は4,950円）
 - UQ WiMAX：月5,280円（WiMAX +5G割で13か月間は4,598円）
@@ -106,13 +106,13 @@ SoftBank Air では、少し前に「月4,950円」という特例の金額が�
 
 - [SoftBank Air 料金（SoftBank 公式サイト）](https://www.softbank.jp/internet/air/price/)
 - [SoftBank 料金改定のお知らせ](https://www.softbank.jp/internet/special/information2026/)
-- [SoftBank Air 重要事項説明書（2026.07.15 版）](https://www.softbank.jp/ybb/set/data/terms/pdf/attention-air.pdf)
+- [SoftBank Air 重要事項説明書（2026.12.01 版）](https://www.softbank.jp/ybb/set/data/terms/pdf/attention-air.pdf)
 - [ドコモ home 5G](https://www.docomo.ne.jp/home_5g/)
 - [ドコモ home 5G セット割](https://www.docomo.ne.jp/charge/home_5g_set/)
 - [au ホームルータープラン 5G](https://www.au.com/mobile/charge/data/plan/homerouterplan-5g/)
 - [au Speed Wi-Fi HOME 5G L13](https://www.au.com/mobile/product/data/ztr02/)
 - [UQ WiMAX ホームルーター](https://www.uqwimax.jp/wimax/5g/home/)
-- [UQ WiMAX L13 の機種代金](https://shop.uqwimax.jp/detail/13/)
+- [UQ WiMAX L14 の機種代金](https://shop.uqwimax.jp/shop/l14/)
 - [Rakuten Turbo](https://network.mobile.rakuten.co.jp/internet/turbo/)
 
 ## まとめ

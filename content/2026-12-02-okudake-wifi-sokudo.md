@@ -6,7 +6,7 @@ category: 動画・配信
 実家に置くだけWi-Fiを入れたいけれど、「お母さまが孫の顔を見ながら話すのに、速さは足りるのかな？」と気になっていませんか？
 結論から言うと、**動画を見るだけなら、公式が案内する推奨速度（フルHDで5Mbps前後）に対して、ホームルーターの最大速度は十分に大きく書かれています。ただし最大速度は「ベストエフォート」で保証ではなく、実際の速さは時間帯と置き場所で変わります**。この記事では、用途別の目安と、実家で確かめる方法を整理します。
 
-**確認日：2026年12月1日**（料金・条件は公式ページと重要事項説明書で確認。変わることがあります）
+**確認日：2026年12月28日**（料金・条件は公式ページと重要事項説明書で確認。変わることがあります）
 
 **この記事でわかること：** 動画・ビデオ通話・ゲームごとの速度の目安、「最大2.7Gbps」の読み方、実家で確かめる3つの方法、向かない場面。
 
@@ -75,7 +75,7 @@ LINEのビデオ通話については、公式ガイドに、友だち同士な�
 
 - [SoftBank Air 公式トップ](https://www.softbank.jp/internet/air/)
 - [SoftBank Air 住所別の速度情報](https://www.softbank.jp/internet/air/area-list/)
-- [SoftBank Air 重要事項説明書（2026.07.15 版）](https://www.softbank.jp/ybb/set/data/terms/pdf/attention-air.pdf)
+- [SoftBank Air 重要事項説明書（2026.12.01 版）](https://www.softbank.jp/ybb/set/data/terms/pdf/attention-air.pdf)
 - [Netflix ヘルプ：インターネット接続の速度の推奨](https://help.netflix.com/ja/node/306)
 - [YouTube ヘルプ：推奨される持続的な速度](https://support.google.com/youtube/answer/78358?hl=ja)
 - [LINE みんなの使い方ガイド：無料通話](https://guide.line.me/ja/communication/free-calls.html)

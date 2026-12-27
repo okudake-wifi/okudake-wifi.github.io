@@ -7,7 +7,7 @@ category: 動画・配信
 結論から言うと、**Netflix はフルHD（1080p）で5Mbps以上、YouTube は1080pで5Mbpsが公式の推奨の目安です。ホームルーターの最大速度はこれより大きく書かれていますが、実際の速さは時間帯や置き場所で変わるので、「夜に安定して出るか」を考えておくことが大切**です。
 この記事では、配信サービスの公式の推奨速度、ホームルーターの速度のしくみ、夜のライブ配信を楽しむための準備を、順番に整理します。
 
-**確認日：2026年12月1日**（料金・条件は公式ページと重要事項説明書で確認。変わることがあります）
+**確認日：2026年12月28日**（料金・条件は公式ページと重要事項説明書で確認。変わることがあります）
 
 ## アニメ配信に必要な速度を表で確認
 
@@ -21,7 +21,7 @@ category: 動画・配信
 | 480p | 記載なし | 1.1Mbps |
 | 360p | 記載なし | 0.7Mbps |
 
-Mbps（1秒あたりに送れるデータの量の単位）の数字が大きいほど、高い画質で見られます。ここで見ておきたいのは、Netflix が「安定して出ることが望ましい」、YouTube が「持続的な速度」と書いている点です。**一瞬だけ速いことより、見ている間ずっと同じくらいの速さが続くこと**が、止まらずに見るためのポイントになります。
+Mbps（1秒あたりに送れるデータの量の単位）の数字が大きいほど、高い画質で見られます。ここで見ておきたいのは、Netflix が安定した接続速度をすすめ、YouTube が「持続的な速度」と書いている点です。**一瞬だけ速いことより、見ている間ずっと同じくらいの速さが続くこと**が、止まらずに見るためのポイントになります。
 
 ほかの配信サービスの推奨速度は、サービスごとに違います。あなたがよく使うサービスのヘルプページで確かめてみてください。
 
@@ -71,7 +71,7 @@ Mbps（1秒あたりに送れるデータの量の単位）の数字が大きい
 
 - **4Kの配信を、夜でも毎日安定して見たい人**：4Kは Netflix で15Mbps以上、YouTube で20Mbpsが目安です。混雑する時間帯に、この速さが続くかは環境しだいです
 - **家族やルームメイトと、同じ時間に何台も配信を見る人**：同じ回線を分け合うので、1台あたりの速さが下がることがあります
-- **速度の保証がほしい人**：ホームルーターはベストエフォートで、速度を保証するサービスではありません。SoftBank Air では、速度の制限に当たる場合に SoftBank 光など他のサービスを提案されることがあると書かれています
+- **速度の保証がほしい人**：ホームルーターはベストエフォートで、速度を保証するサービスではありません。SoftBank Air では、速度の制限に当たる場合に 「SoftBank 光＋」など他のサービスを提案されることがあると書かれています
 
 ## 確かめた公式の情報
 
@@ -79,7 +79,7 @@ Mbps（1秒あたりに送れるデータの量の単位）の数字が大きい
 - [YouTube ヘルプ（動画再生に必要なインターネット速度）](https://support.google.com/youtube/answer/78358?hl=ja)
 - [SoftBank Air 公式サイト](https://www.softbank.jp/internet/air/)
 - [SoftBank Air 住所別の速度情報](https://www.softbank.jp/internet/air/area-list/)
-- [SoftBank Air 重要事項説明書（2026.07.15 版）](https://www.softbank.jp/ybb/set/data/terms/pdf/attention-air.pdf)
+- [SoftBank Air 重要事項説明書（2026.12.01 版）](https://www.softbank.jp/ybb/set/data/terms/pdf/attention-air.pdf)
 - [ドコモ home 5G プラン 提供条件書](https://www.docomo.ne.jp/binary/pdf/support/utilization_notice/document/home_5g_plan.pdf)
 - [ドコモ home 5G 重要事項説明書](https://www.docomo.ne.jp/binary/pdf/home_5g/charge/notice/important_explanation_home_5g.pdf)
 - [au ホームルータープラン 5G](https://www.au.com/mobile/charge/data/plan/homerouterplan-5g/)

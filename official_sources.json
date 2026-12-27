@@ -1,0 +1,80 @@
+{
+ "_note": "大事な数字のすぐ横に出す「公式」リンク（2026-12-28 本人指示「正しい情報に。見やすく」）。[正規表現, URL, 読み上げ用の説明]。1記事で各1回・最大6個。数字が変わったら facts/ と一緒に直す",
+ "rules": [
+  [
+   "5,698円",
+   "https://www.softbank.jp/internet/air/price/",
+   "SoftBank Air 料金"
+  ],
+  [
+   "95,040円",
+   "https://www.softbank.jp/internet/air/price/",
+   "SoftBank Air 端末代"
+  ],
+  [
+   "539円",
+   "https://www.softbank.jp/internet/air/price/",
+   "SoftBank Air レンタル料"
+  ],
+  [
+   "418円",
+   "https://www.softbank.jp/internet/campaigns/list/air6-ninen-support/",
+   "最大にねんサポートキャンペーン"
+  ],
+  [
+   "2,090円",
+   "https://www.softbank.jp/internet/campaigns/list/sbair-smartlife/",
+   "U-25／O-60 スマートライフ割"
+  ],
+  [
+   "4,730円",
+   "https://www.softbank.jp/internet/air/",
+   "PayPayカード割"
+  ],
+  [
+   "27,280円",
+   "https://www.softbank.jp/internet/support/inquiry/exchange/",
+   "故障した時の交換料金"
+  ],
+  [
+   "約30分待つ|30分ほど待|30分から1時間",
+   "https://www.softbank.jp/support/faq/view/19594",
+   "つながらない時の対応方法"
+  ],
+  [
+   "30(?:cm)?〜80cm(?:の高さ)?",
+   "https://www.softbank.jp/support/faq/view/19594",
+   "置き場所の案内"
+  ],
+  [
+   "契約住所以外(?:での利用は禁止|では使えない)",
+   "https://www.softbank.jp/ybb/set/data/terms/pdf/attention-air.pdf",
+   "重要事項説明書"
+  ],
+  [
+   "0800-1111-820",
+   "https://www.softbank.jp/ybb/set/data/terms/pdf/attention-air.pdf",
+   "重要事項説明書"
+  ],
+  [
+   "5,687円",
+   "https://gmobb.jp/gmohomewifi/price/",
+   "とくとくBB ホームWi-Fi 料金"
+  ],
+  [
+   "73,260円",
+   "https://www.docomo.ne.jp/home_5g/hr02/",
+   "ドコモ HR02 の価格"
+  ],
+  [
+   "11,880円",
+   "https://shop.uqwimax.jp/shop/l14/",
+   "UQ WiMAX L14 の価格"
+  ],
+  [
+   "41,580円",
+   "https://network.mobile.rakuten.co.jp/internet/turbo/fee/",
+   "Rakuten Turbo 料金"
+  ]
+ ]
+}
