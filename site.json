@@ -333,7 +333,8 @@
     "softbank-air-itsu-todoku",
     "softbank-air-wifi7",
     "oya-sumaho-wifi-tsunagu",
-    "jikka-wifi-password"
+    "jikka-wifi-password",
+    "teiden-homerouter-jikka"
    ]
   },
   {
@@ -352,7 +353,8 @@
    "banner_html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGERE+AJUQ4Q+50+7LYEAP\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www27.a8.net/svt/bgt?aid=261106106638&wid=008&eno=01&mid=s00000000018046014000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www17.a8.net/0.gif?a8mat=4BGERE+AJUQ4Q+50+7LYEAP\" alt=\"\">",
    "not_slugs": [
     "oya-sumaho-wifi-tsunagu",
-    "jikka-wifi-password"
+    "jikka-wifi-password",
+    "teiden-homerouter-jikka"
    ]
   },
   {
@@ -585,6 +587,18 @@
     "ボールペン 太字 書きやすい",
     "太字のボールペン",
     "大きな字で書き残せる"
+   ]
+  ],
+  "teiden-homerouter-jikka": [
+   [
+    "防災ラジオ 手回し充電",
+    "手回し充電の防災ラジオ",
+    "停電中も情報を聞く"
+   ],
+   [
+    "モバイルバッテリー 10000mAh",
+    "モバイルバッテリー",
+    "スマホの充電の備え"
    ]
   ]
  },

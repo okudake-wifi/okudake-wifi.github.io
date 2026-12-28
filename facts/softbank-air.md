@@ -235,3 +235,10 @@
 - 窓口: チャット 10:00〜19:00
 - 寿命の年数は、上のページには書かれていない
 - 解約日は連絡した月の月末、契約期間・解除料なし（12.01 版でも同じ）
+
+## 停電の時（確認日 2026-12-28）
+- ひかり電話: 「停電時は緊急通報を含めて通話ができません（UPS等で一定期間可能な場合あり）」 https://flets.com/denwa/hikaridenwa/service/
+- 災害用伝言ダイヤル171: 体験利用は毎月1日・15日 00:00〜24:00、録音30秒 https://www.ntt-east.co.jp/saigai/voice171s/howto.html （録音1・再生2）
+- 消費電力: Airターミナル6 最大48W／ドコモ home 5G HR02 最大25W（AC100V） https://www.docomo.ne.jp/home_5g/hr02/spec.html
+- SoftBankの災害時のお知らせに、停電等で携帯電話・SoftBank Air が使えない・使いにくい状況の案内がある（softbank.jp/mobile/info/personal/important/）
+- SoftBank Air が停電中にどう動くかを明記した公式FAQは見つからなかった
