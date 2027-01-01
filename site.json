@@ -334,7 +334,8 @@
     "softbank-air-wifi7",
     "oya-sumaho-wifi-tsunagu",
     "jikka-wifi-password",
-    "teiden-homerouter-jikka"
+    "teiden-homerouter-jikka",
+    "softbank-air-kaiyaku-honnin-igai"
    ]
   },
   {
@@ -354,7 +355,8 @@
    "not_slugs": [
     "oya-sumaho-wifi-tsunagu",
     "jikka-wifi-password",
-    "teiden-homerouter-jikka"
+    "teiden-homerouter-jikka",
+    "softbank-air-kaiyaku-honnin-igai"
    ]
   },
   {
@@ -369,7 +371,8 @@
    "beacon": "https://www19.a8.net/0.gif?a8mat=4BGERE+AYQK96+1LOO+5ZU2A",
    "banner_html": "<a href=\"https://px.a8.net/svt/ejp?a8mat=4BGERE+AYQK96+1LOO+6C9LD\" rel=\"nofollow\">\n<img border=\"0\" width=\"300\" height=\"250\" alt=\"\" src=\"https://www21.a8.net/svt/bgt?aid=261106106663&wid=008&eno=01&mid=s00000007476001065000&mc=1\"></a>\n<img border=\"0\" width=\"1\" height=\"1\" src=\"https://www14.a8.net/0.gif?a8mat=4BGERE+AYQK96+1LOO+6C9LD\" alt=\"\">",
    "not_slugs": [
-    "jikka-wifi-password"
+    "jikka-wifi-password",
+    "softbank-air-kaiyaku-honnin-igai"
    ]
   },
   {
@@ -611,6 +614,18 @@
     "トラベルポーチ ケーブル",
     "ケーブル用ポーチ",
     "ポケット型の持ち歩きに"
+   ]
+  ],
+  "softbank-air-kaiyaku-honnin-igai": [
+   [
+    "LANケーブル CAT6A",
+    "LANケーブル",
+    "別の回線に切り替える時の有線接続に"
+   ],
+   [
+    "ケーブル収納ボックス",
+    "ケーブル収納ボックス",
+    "返却後の配線をまとめる時に"
    ]
   ]
  },
